@@ -307,3 +307,12 @@ dialog{max-height:calc(100dvh - 28px);overscroll-behavior:contain}
 @media(max-width:680px){
   .hero{padding-top:20px}
 }
+
+.hero{padding-top:clamp(36px,3.5vw,48px)}
+@media(min-width:901px){
+  .workbench{transform:rotate(1.5deg);transition:transform .22s ease}
+  .workbench:hover,.workbench:focus-within{transform:rotate(0)}
+}
+@media(max-width:900px){.hero{padding-top:28px}}
+@media(max-width:680px){.hero{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){.workbench{transform:none!important;transition:none!important}}

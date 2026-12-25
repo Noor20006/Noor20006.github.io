@@ -2,9 +2,11 @@
   {
     title: "Multi-Channel Commerce Automation", category: "automation", label: "CASE STUDY · 01",
     image: "assets/commerce-1.png", tags: ["Make", "monday.com", "Etsy", "Shopify", "Faire"],
-    summary: "A central inventory and order hub connecting three sales channels with automated listing and fulfillment workflows.",
-    details: "Designed a Make orchestration system with monday.com as the product and order hub. New products are published to Etsy and Faire with photos and starting inventory. Orders from Etsy, Shopify and Faire become monday.com tasks, with shipments and line items organized as subitems. Inventory updates are synchronized across channels.",
-    challenge: "Different API architectures required separate integration logic for Etsy REST, Shopify GraphQL and Faire endpoints. Retry and error-handling routines were designed to manage temporary rate limits and reduce the risk of missed updates.",
+    summary: "Connected Etsy, Shopify and Faire to a central monday.com inventory and order hub.",
+    problem: "Managing products, orders and stock across several marketplaces required repeated listing and order-tracking work. Different APIs also made synchronization and temporary rate limits difficult to handle consistently.",
+    solution: "I built Make scenarios with monday.com as the central product and order hub. New products are published to Etsy and Faire with photos and starting inventory. Orders from Etsy, Shopify and Faire become monday.com tasks, with shipments and line items organized as subitems. Inventory changes sync across channels.",
+    tools: "Make, monday.com, Etsy REST API, Shopify GraphQL and Faire endpoints. Separate integration logic and retry routines handle the different API responses and temporary rate limits.",
+    results: "Automated order intake from 3 sales channels and product publishing to 2 marketplaces. The workflow replaces manual re-listing and order tracking. No measured hours saved or order totals were provided.",
     gallery: [
       ["assets/commerce-1.png", "Inventory synchronization across channels"],
       ["assets/commerce-2.png", "Etsy order to monday.com task"],
@@ -15,24 +17,33 @@
   },
   {
     title: "Cyber Twin", category: "software", label: "GITHUB PROJECT · 03", art: "repository",
-    summary: "An independent software project published on GitHub.",
-    details: "The project is available in the Cyber Twin GitHub repository.",
-    tags: ["Software", "GitHub"],
+    summary: "An interactive simulation dashboard for exploring risk across IT and industrial systems.",
+    problem: "Understanding the behavior of connected IT and industrial systems benefits from repeatable simulation and clear visual reporting.",
+    solution: "I built a synthetic network simulation with an interactive Streamlit dashboard to present scenario estimates.",
+    tools: "Python, Mesa, NetworkX and Streamlit.",
+    results: "Each scenario runs 500 seeded trials and displays estimates with 95% confidence intervals.",
+    tags: ["Python", "Mesa", "NetworkX", "Streamlit"],
     link: "https://github.com/Noor20006/Cyber-Twin"
   },
   {
     title: "Make Workflow Study", category: "automation", label: "WORKFLOW VISUAL · 04",
     image: "assets/workflow-study.png", tags: ["Make", "Workflow routing"],
     summary: "A visual overview of a branching Make scenario with multiple monday.com modules.",
-    details: "The scenario uses routers, data-processing steps and monday.com modules to organize a multi-branch workflow.",
+    problem: "A workflow with several possible branches needs a clear way to route and organize its steps.",
+    solution: "The scenario uses Make routers, data-processing steps and monday.com modules to organize a multi-branch workflow.",
+    tools: "Make and monday.com.",
+    results: "The screenshot shows the routing structure. A business outcome or time-saving figure has not been provided.",
     gallery: [["assets/workflow-study.png", "Supplied Make scenario overview"]]
   },
   {
-    title: "AI Database Engine for Unified Querying", category: "software", label: "AI PROJECT · 02", art: "language",
-    tags: ["AI", "Databases", "Querying"],
-    summary: "An AI database engine focused on unified querying.",
-    details: "The project focuses on bringing database querying into a unified AI-oriented interface.",
-    link: "https://github.com/Noor20006/AI-Database-Engine-for-Unified-Quering"
+    title: "Hybrid AI Database Engine", category: "software", label: "AI PROJECT · 02", art: "language",
+    tags: ["Python", "NLP", "SQL", "NoSQL"],
+    summary: "Built a natural-language interface that queries SQL and NoSQL databases together.",
+    problem: "Users need to ask questions across SQL and NoSQL data without manually combining separate query results.",
+    solution: "I built a Python engine that accepts natural-language questions, queries both database types and consolidates their results into one response. Schema, seed-data and service layers are separated for maintainability.",
+    tools: "Python, natural language processing, SQL and NoSQL.",
+    results: "One natural-language request returns consolidated SQL and NoSQL results.",
+    link: "https://github.com/Noor20006/AI-Database-Engine-for-Unified-Querying"
   }
 ];
 
@@ -76,8 +87,7 @@ function render(filter = 'all') {
     const visual = project.image
       ? '<div class="project-visual workflow"><img src="' + project.image + '" alt="Make scenario screenshot"></div>'
       : '<div class="project-visual">' + illustration(project.art) + '</div>';
-    return '<article class="project">' + visual + '<div class="project-body"><span class="project-category">' + (project.category === 'automation' ? 'Automation' : 'Software') + '</span><h3>' + project.title + '</h3><p>' + project.summary + '</p><p>' + project.details + '</p>' +
-      (project.challenge ? '<p><strong>Technical challenge.</strong> ' + project.challenge + '</p>' : '') +
+    return '<article class="project">' + visual + '<div class="project-body"><h3>' + project.title + '</h3><p>' + project.summary + '</p>' +
       '<div class="tags">' + (project.tags || ['GitHub']).map(tag => '<span>' + tag + '</span>').join('') + '</div>' +
       '<button class="detail-button" data-project="' + index + '">View description <span aria-hidden="true">↗</span></button>' + '</div></article>';
   }).join('');
@@ -97,17 +107,34 @@ grid.addEventListener('click', event => {
   if (!button) return;
   const project = projects[Number(button.dataset.project)];
   lastTrigger = button;
-  content.innerHTML = '<h2 id="dialog-title">' + project.title + '</h2><p class="dialog-summary">' + project.summary + '</p><h3>Project description</h3><p>' + project.details + '</p>' +
+  content.innerHTML = '<h2 id="dialog-title">' + project.title + '</h2><p class="dialog-summary">' + project.summary + '</p>' +
+    '<div class="case-sections">' +
+    '<section><h3>Problem</h3><p>' + project.problem + '</p></section>' +
+    '<section><h3>Solution</h3><p>' + project.solution + '</p></section>' +
+    '<section><h3>Technology</h3><p>' + project.tools + '</p></section>' +
+    '<section><h3>Results</h3><p>' + project.results + '</p></section></div>' +
     '<div class="tags">' + (project.tags || ['GitHub']).map(tag => '<span>' + tag + '</span>').join('') + '</div>' +
-    (project.challenge ? '<h3>Integration challenges</h3><p>' + project.challenge + '</p>' : '') +
-    (project.link ? '<a class="external" href="' + project.link + '" target="_blank" rel="noopener noreferrer">Open project ↗</a>' : '') +
-    (project.gallery ? '<h3>Workflow screenshots</h3><div class="gallery">' + project.gallery.map(([src, caption]) => '<figure><img loading="lazy" src="' + src + '" alt="' + caption + '"><figcaption>' + caption + '</figcaption></figure>').join('') + '</div>' : '');
+    (project.link ? '<a class="external" href="' + project.link + '" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>' : '') +
+    (project.gallery ? '<h3>Workflow screenshots</h3><div class="gallery">' + project.gallery.map(([src, caption], index) => '<figure><button type="button" class="image-zoom" data-image="' + index + '" aria-label="Enlarge ' + caption + '"><img loading="lazy" src="' + src + '" alt="' + caption + '"></button><figcaption>' + caption + ' · Select to enlarge</figcaption></figure>').join('') + '</div>' : '');
   dialog.showModal();
   dialog.scrollTop = 0;
 });
 document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => { if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus(); });
+const imageDialog = document.querySelector('#image-dialog');
+content.addEventListener('click', event => {
+  const button = event.target.closest('[data-image]');
+  if (!button) return;
+  const src = button.querySelector('img');
+  const enlarged = imageDialog.querySelector('img');
+  enlarged.src = src.src;
+  enlarged.alt = src.alt;
+  imageDialog.querySelector('figcaption').textContent = src.alt;
+  imageDialog.showModal();
+});
+imageDialog.querySelector('button').addEventListener('click', () => imageDialog.close());
+imageDialog.addEventListener('click', event => { if (event.target === imageDialog) imageDialog.close(); });
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 function closeMenu() {

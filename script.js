@@ -6,7 +6,7 @@
     problem: "Managing products, orders and stock across several marketplaces required repeated listing and order-tracking work. Different APIs also made synchronization and temporary rate limits difficult to handle consistently.",
     solution: "I built Make scenarios with monday.com as the central product and order hub. New products are published to Etsy and Faire with photos and starting inventory. Orders from Etsy, Shopify and Faire become monday.com tasks, with shipments and line items organized as subitems. Inventory changes sync across channels.",
     tools: "Make, monday.com, Etsy REST API, Shopify GraphQL and Faire endpoints. Separate integration logic and retry routines handle the different API responses and temporary rate limits.",
-    results: "Automated order intake from 3 sales channels and product publishing to 2 marketplaces. The workflow replaces manual re-listing and order tracking. No measured hours saved or order totals were provided.",
+    results: "Automated order intake from 3 sales channels and product publishing to 2 marketplaces. The workflow replaces manual re-listing and order tracking.",
     gallery: [
       ["assets/commerce-1.png", "Inventory synchronization across channels"],
       ["assets/commerce-2.png", "Etsy order to monday.com task"],

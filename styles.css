@@ -57,7 +57,7 @@ nav a:not(.nav-contact):hover{color:var(--mint)}
 .demo-tag{margin-left:auto;font-size:11px;border:1px solid #a3b2ff;border-radius:6px;padding:3px 7px;color:#f0f3ff}
 .editor{background:#0d1730}
 .editor-tab{display:flex;align-items:center;gap:8px;padding:9px 18px;background:#15223d;color:#cfdbf5;font-size:13px;border-bottom:1px solid #293a5b}
-.js-badge{font-size:10px;font-weight:800;background:var(--yellow);color:#1e2540;padding:2px 4px;border-radius:3px}
+.py-badge{font-size:10px;font-weight:800;background:var(--yellow);color:#1e2540;padding:2px 4px;border-radius:3px}
 .code-preview{margin:0;padding:13px 17px 15px;font-size:clamp(12px,1.04vw,16px);line-height:1.55;overflow-x:auto;color:#dbe8ff}
 .code-line{display:flex;white-space:pre}.line-number{color:#65789c;min-width:2.2em;user-select:none}
 .syntax-keyword{color:#c5a7ff}.syntax-function{color:#65e9d2}.line-source{color:#dbe8ff}

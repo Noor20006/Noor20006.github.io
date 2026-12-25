@@ -157,13 +157,13 @@ const examples = {
   order: {
     trigger: 'New order', action: 'Create task',
     input: { id: 'ORD-104', qty: 3 },
-    code: ['function transform(order) {', '  return {', '    id: order.id,', '    units: order.qty', '  };', '}'],
+    code: ['def transform(order):', '    return {', '        "id": order["id"],', '        "units": order["qty"]', '    }'],
     transform: order => ({ id: order.id, units: order.qty })
   },
   product: {
     trigger: 'New product', action: 'Create listing',
     input: { sku: 'SKU-21', stock: 12 },
-    code: ['function transform(product) {', '  return {', '    sku: product.sku,', '    inventory: product.stock', '  };', '}'],
+    code: ['def transform(product):', '    return {', '        "sku": product["sku"],', '        "inventory": product["stock"]', '    }'],
     transform: product => ({ sku: product.sku, inventory: product.stock })
   }
 };
@@ -183,7 +183,7 @@ function resetFlow() {
     number.textContent = String(index + 1);
     const source = document.createElement('span');
     source.className = 'line-source';
-    source.innerHTML = line.replace(/\b(function|return)\b/g, '<span class="syntax-keyword">$1</span>')
+    source.innerHTML = line.replace(/\b(def|return)\b/g, '<span class="syntax-keyword">$1</span>')
       .replace(/\b(transform)\b/g, '<span class="syntax-function">$1</span>');
     row.append(number, source);
     codePreview.append(row);

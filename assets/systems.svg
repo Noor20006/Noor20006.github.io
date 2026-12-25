@@ -1,0 +1,46 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 490" fill="none">
+<defs>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#776298" stroke-opacity=".15"/></pattern>
+ <linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5fa"/><stop offset=".48" stop-color="#d8bcff"/><stop offset="1" stop-color="#a98ae9"/></linearGradient>
+ <linearGradient id="left" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a486df"/><stop offset="1" stop-color="#7958b8"/></linearGradient>
+ <linearGradient id="right" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8e6ccf"/><stop offset="1" stop-color="#5f4198"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-50%" width="180%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="620" height="490" fill="url(#grid)"/>
+<g stroke="#8068a8" stroke-opacity=".4" stroke-width="1.2">
+ <ellipse cx="310" cy="248" rx="238" ry="102" transform="rotate(-22 310 248)"/>
+ <ellipse cx="310" cy="248" rx="238" ry="102" transform="rotate(22 310 248)"/>
+ <ellipse cx="310" cy="248" rx="187" ry="78" transform="rotate(-22 310 248)" stroke-dasharray="4 7"/>
+ <path d="M70 248H550M310 44V447" stroke-dasharray="3 7"/>
+</g>
+<ellipse cx="316" cy="353" rx="132" ry="31" fill="#654a9b" opacity=".27" filter="url(#shadow)"/>
+<g stroke="#7154a6" stroke-width="1.5" stroke-linejoin="round">
+ <path d="M182 309L309 251 439 309 311 370Z" fill="url(#top)"/>
+ <path d="M182 309V323L311 384V370Z" fill="url(#left)"/>
+ <path d="M311 370L439 309V323L311 384Z" fill="url(#right)"/>
+ <path d="M190 270L309 215 431 270 311 326Z" fill="url(#top)"/>
+ <path d="M190 270V283L311 339V326Z" fill="url(#left)"/>
+ <path d="M311 326L431 270V283L311 339Z" fill="url(#right)"/>
+ <path d="M199 220L309 168 422 220 311 274Z" fill="url(#top)"/>
+ <path d="M199 220V255L311 309V274Z" fill="url(#left)"/>
+ <path d="M311 274L422 220V255L311 309Z" fill="url(#right)"/>
+ <path d="M218 219L309 177 403 220 311 264Z" fill="#f5eaff" stroke="#bda1ee"/>
+ <path d="M242 218L309 187 379 219 311 252Z" fill="#d9c4ff" stroke="#ad91de"/>
+</g>
+<g stroke="#8662c2" stroke-width="1.2" opacity=".8">
+ <path d="M208 237l9 4m5 2 9 4m5 3 9 4m5 3 9 4m5 3 9 4m5 3 9 4m5 3 9 4"/>
+ <path d="M323 283l9-4m5-3 9-4m5-3 9-4m5-3 9-4m5-3 9-4m5-3 9-4m5-3 9-4" stroke="#d9c1ff"/>
+</g>
+<g stroke="#6844a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M290 211l-18 9 24 4m27-20 22 10-22 11m-11-26-14 30"/>
+</g>
+<g fill="#fe805e" stroke="#fff3e9" stroke-width="2">
+ <circle cx="91" cy="198" r="8"/><circle cx="508" cy="163" r="8"/><circle cx="491" cy="337" r="8"/><circle cx="145" cy="337" r="7"/>
+</g>
+<g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#594675">
+ <g><rect x="30" y="153" width="92" height="28" rx="8" fill="#f9f4ff" stroke="#c4b0e7"/><text x="45" y="171">CODE</text></g>
+ <g><rect x="464" y="117" width="119" height="28" rx="8" fill="#f9f4ff" stroke="#c4b0e7"/><text x="475" y="135">WORKFLOWS</text></g>
+ <g><rect x="471" y="352" width="86" height="28" rx="8" fill="#f9f4ff" stroke="#c4b0e7"/><text x="485" y="370">APIs</text></g>
+ <g><rect x="73" y="355" width="87" height="28" rx="8" fill="#f9f4ff" stroke="#c4b0e7"/><text x="86" y="373">DATA</text></g>
+</g>
+</svg>

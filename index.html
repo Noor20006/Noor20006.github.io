@@ -1,288 +1,94 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noor Fatima | Tech Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noor Fatma's portfolio of computer science projects, automation systems and engineering experience.">
+  <meta name="theme-color" content="#101b35">
+  <title>Noor Fatma — Computer Science & Automation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Noor Fatima</h1>
-            <p class="hero-subtitle">Computer Science Student & Automation Engineer</p>
-            <p class="hero-description">
-                Building intelligent automation solutions and innovative software applications
-                that bridge technology and business needs.
-            </p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Noor Fatma, home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="m13 10-7 10 7 10m14-20 7 10-7 10M22 8l-5 24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Noor Fatma<small>Engineering portfolio</small></span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <p class="hero-greeting">Hi, I’m</p>
+        <h1>Noor Fatma<span class="hero-period">.</span></h1>
+        <p class="hero-role">Computer science student.<br>Automation engineer.</p>
+        <p class="intro">I build software and connected workflows, from transforming data in code to linking real business systems.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="scroll-down">
-            <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="workbench" aria-label="Interactive code and workflow example">
+        <div class="bench-header"><span class="bench-icon" aria-hidden="true">{ }</span><strong>Code playground</strong><span class="demo-tag">Interactive</span></div>
+        <div class="editor">
+          <div class="editor-tab"><span class="js-badge">JS</span> transform.js</div>
+          <pre class="code-preview" aria-label="Example JavaScript transformation"><code id="code-preview"></code></pre>
+          <div class="flow-input"><span>Input</span><code id="flow-input"></code></div>
         </div>
+        <div class="flow-canvas" aria-label="Workflow steps">
+          <div class="flow-node" data-step="0"><span class="node-icon" aria-hidden="true">↯</span><strong id="trigger-name">New order</strong></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node" data-step="1"><span class="node-icon" aria-hidden="true">{ }</span><strong>Map data</strong></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node" data-step="2"><span class="node-icon" aria-hidden="true">✓</span><strong id="action-name">Create task</strong></div>
+        </div>
+        <div class="bench-controls">
+          <label for="flow-example">Example</label>
+          <select id="flow-example"><option value="order">Order sync</option><option value="product">Product listing</option></select>
+          <button id="run-flow" type="button">▶ Run flow</button>
+        </div>
+        <div class="flow-status" role="status" aria-live="polite">Run the example to see the output.</div>
+      </div>
     </section>
-
-    <!-- About Section -->
-    <section id="about" class="section about-section">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <p>
-                I'm a Computer Science student at UET University Lahore with a passion for automation 
-                engineering and software development. My expertise lies in building intelligent workflow systems 
-                using Make/Integromat, APIs, and AI tools — and in writing clean, structured code in C++ and C#.
-            </p>
-            <p>
-                I've worked with companies like Simpleday, Destech, and Rubatt to design and deploy automation 
-                solutions that save time, reduce manual work, and connect complex systems. My work blends 
-                analytical problem-solving with hands-on technical implementation.
-            </p>
-            <p>
-                I hold certifications in Make Advanced, monday.com Expert, and AI-Powered Automation, and I'm 
-                constantly expanding my skills in areas like Python, DSA, and AI workflows.
-            </p>
-        </div>
+    <section class="wrap section" id="projects">
+      <div class="section-heading"><div><h2>Selected projects<span class="dot">.</span></h2></div></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter" data-filter="automation" aria-pressed="false">Automation</button>
+        <button class="filter" data-filter="software" aria-pressed="false">Software</button>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>Enable JavaScript to browse the project library.</p></noscript>
     </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section skills-section">
-        <h2 class="section-title">My Skills</h2>
-        <div class="skills-container">
-            <!-- Automation Skills -->
-            <div class="skill-category">
-                <h3 class="skill-category-title"><i class="fas fa-robot"></i> Automation</h3>
-                <div class="skill-item">Make/Integromat</div>
-                <div class="skill-item">Zapier</div>
-                <div class="skill-item">monday.com</div>
-                <div class="skill-item">Workflow Design</div>
-                <div class="skill-item">API & Webhook Integration</div>
-                <div class="skill-item">AI-Powered Automation</div>
-            </div>
-            
-            <!-- Programming Skills -->
-            <div class="skill-category">
-                <h3 class="skill-category-title"><i class="fas fa-code"></i> Programming</h3>
-                <div class="skill-item">C++</div>
-                <div class="skill-item">C#</div>
-                <div class="skill-item">Python (Learning)</div>
-                <div class="skill-item">JavaScript (Basic)</div>
-                <div class="skill-item">HTML/CSS</div>
-                <div class="skill-item">Object-Oriented Design</div>
-                <div class="skill-item">Data Structures & Algorithms</div>
-            </div>
-            
-            <!-- Tools & Platforms -->
-            <div class="skill-category">
-                <h3 class="skill-category-title"><i class="fas fa-tools"></i> Tools & Platforms</h3>
-                <div class="skill-item">Microsoft Office</div>
-                <div class="skill-item">Google Workspace & Sheets</div>
-                <div class="skill-item">SQL</div>
-                <div class="skill-item">Claude AI</div>
-                <div class="skill-item">Git Version Control</div>
-                <div class="skill-item">Canva</div>
-            </div>
-            
-            <!-- Certifications -->
-            <div class="skill-category">
-                <h3 class="skill-category-title"><i class="fas fa-certificate"></i> Certifications</h3>
-                <div class="skill-item">Make Advanced Certification</div>
-                <div class="skill-item">monday.com Expert Certification</div>
-                <div class="skill-item">AI-Powered Automation</div>
-                <div class="skill-item">Automation Foundations</div>
-                <div class="skill-item">API & Webhooks Mastery</div>
-            </div>
+    <section class="experience-section" id="experience">
+      <div class="wrap section">
+        <div class="section-heading"><div><h2>Experience<span class="dot">.</span></h2></div></div>
+        <div class="career-grid">
+          <article class="career-card"><div class="career-top"><span class="company-icon">S</span><span class="date-pill">Nov 2025 – Present</span></div><div class="company-name">Simpleday</div><h3>Automation Engineer</h3><p>Built connected workflows for business operations.</p><ul><li>Designed multi-step Make scenarios.</li><li>Integrated CRM systems through APIs and webhooks.</li><li>Built AI-powered pipelines for repetitive processes.</li></ul><div class="tags"><span>Make</span><span>CRM</span><span>APIs</span><span>AI workflows</span></div></article>
+          <article class="career-card"><div class="career-top"><span class="company-icon">D</span><span class="date-pill">Sep – Oct 2025</span></div><div class="company-name">Destech</div><h3>Automation Specialist</h3><p>Mapped client processes into automated workflows.</p><ul><li>Connected multiple SaaS platforms.</li><li>Collaborated on process mapping.</li><li>Designed workflows to reduce manual processing.</li></ul><div class="tags"><span>SaaS</span><span>Workflow design</span></div></article>
+          <article class="career-card"><div class="career-top"><span class="company-icon">R</span><span class="date-pill">2025</span></div><div class="company-name">Rubatt Inc.</div><h3>Lead Generation</h3><p>My first role focused on generating leads for business outreach.</p><div class="tags"><span>Lead generation</span></div></article>
         </div>
+      </div>
     </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section experience-section">
-        <h2 class="section-title">Experience</h2>
-        <div class="experience-list">
-            <div class="experience-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Automation Engineer</h3>
-                    <span class="exp-company">Simpleday</span>
-                    <span class="exp-date">November 2025 – Present</span>
-                </div>
-                <ul class="exp-bullets">
-                    <li>Designed and deployed multi-step automation workflows using Make/Integromat</li>
-                    <li>Integrated CRM systems, APIs, and webhooks to streamline client operations</li>
-                    <li>Built AI-powered pipelines to automate repetitive business processes</li>
-                </ul>
-            </div>
-            <div class="experience-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Automation Specialist</h3>
-                    <span class="exp-company">Destech</span>
-                    <span class="exp-date">September 2025 - October 2025</span>
-                </div>
-                <ul class="exp-bullets">
-                    <li>Built workflow automations connecting multiple SaaS platforms</li>
-                    <li>Reduced manual processing time through intelligent automation design</li>
-                    <li>Collaborated with clients to map and automate complex business processes</li>
-                </ul>
-            </div>
-            <div class="experience-card">
-                <div class="exp-header">
-                    <h3 class="exp-title">Automation Engineer</h3>
-                    <span class="exp-company">Rubatt</span>
-                    <span class="exp-date">2025</span>
-                </div>
-                <ul class="exp-bullets">
-                    <li>Developed lead management automations using Make and Zapier</li>
-                    <li>Integrated google sheets and monday.com into automated reporting pipelines</li>
-                    <li>Supported team in delivering automation solutions to end clients</li>
-                </ul>
-            </div>
-        </div>
+    <section class="wrap section" id="about">
+      <div class="section-heading"><div><h2>About & skills<span class="dot">.</span></h2></div></div>
+      <div class="about-grid">
+        <article class="about-card"><span class="mini-label">BACKGROUND</span><h3>Computer science foundation</h3><p>I’m studying computer science at UET Lahore. My interests span object-oriented programming, data structures and the design of practical software systems.</p><p>I apply that foundation to automation, connecting tools and building workflows around real operational needs.</p></article>
+        <article class="about-card"><span class="mini-label">TOOLKIT</span><h3>Technical skills</h3>
+          <div class="skill-line"><strong>Automation</strong><div class="tags"><span>Make</span><span>Zapier</span><span>monday.com</span><span>APIs</span><span>Webhooks</span></div></div>
+          <div class="skill-line"><strong>Software</strong><div class="tags"><span>C++</span><span>C#</span><span>OOP</span><span>HTML / CSS</span><span>DSA</span></div></div>
+          <div class="skill-line"><strong>Tools</strong><div class="tags"><span>Git</span><span>SQL</span><span>Google Workspace</span><span>AI workflows</span></div></div>
+        </article>
+      </div>
     </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
-            <!-- Veterinary System -->
-            <div class="project-card">
-                <h3 class="project-title">Veterinary Clinic Management</h3>
-                <p class="project-description">
-                    A C++ console application for managing pet registrations, appointments, and treatment records 
-                    with persistent data storage through file handling.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-tag">C++</span>
-                    <span class="tech-tag">File Handling</span>
-                    <span class="tech-tag">Console Application</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://www.linkedin.com/posts/noor-fatma45_veterinaryapp-cpp-programmingfundamentals-activity-7342907017402933249-wE92" class="project-link" target="_blank">
-                        <i class="fas fa-external-link-alt"></i> View Project
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Phantom Bullet Game -->
-            <div class="project-card">
-                <h3 class="project-title">Phantom Bullet (2D Game)</h3>
-                <p class="project-description">
-                    A C# Windows Forms game implementing OOP principles with player movement mechanics, 
-                    scoring system, and multiple challenging levels.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-tag">C#</span>
-                    <span class="tech-tag">OOP</span>
-                    <span class="tech-tag">Windows Forms</span>
-                    <span class="tech-tag">Game Design</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://www.linkedin.com/posts/noor-fatma45_csharpdevelopment-gamedesign-objectorientedprogramming-activity-7347996704740159488-yYHV" class="project-link" target="_blank">
-                        <i class="fas fa-external-link-alt"></i> View Project
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Automation Work -->
-            <div class="project-card">
-                <h3 class="project-title">Workflow Automation Solutions</h3>
-                <p class="project-description">
-                    Custom automations built with Make/Integromat for clients at Simpleday, Destech, and Rubatt — 
-                    including CRM integrations, AI-powered pipelines, lead management, and multi-app workflows 
-                    that save hours of manual work weekly.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-tag">Make/Integromat</span>
-                    <span class="tech-tag">CRM Integration</span>
-                    <span class="tech-tag">AI Workflows</span>
-                    <span class="tech-tag">API & Webhooks</span>
-                </div>
-                <div class="project-links">
-                    <a href="#" class="project-link">
-                        <i class="fas fa-lock"></i> Private Workflows
-                    </a>
-                </div>
-            </div>
-            
-            <!-- AI Database Engine -->
-            <div class="project-card">
-                <h3 class="project-title">AI Database Engine</h3>
-                <p class="project-description">
-                    An intelligent database system that leverages AI to manage, query, and process data efficiently. 
-                    Built with a focus on smart data retrieval and automation-ready architecture.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-tag">AI Integration</span>
-                    <span class="tech-tag">Database Design</span>
-                    <span class="tech-tag">Automation</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Noor20006" class="project-link" target="_blank">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-methods">
-            <div class="contact-card">
-                <div class="contact-icon">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <h3 class="contact-title">Email</h3>
-                <a href="mailto:itsnoorfatma45@gmail.com" class="contact-info">itsnoorfatma45@gmail.com</a>
-            </div>
-            
-            <div class="contact-card">
-                <div class="contact-icon">
-                    <i class="fas fa-phone"></i>
-                </div>
-                <h3 class="contact-title">Phone</h3>
-                <a href="tel:+923119806566" class="contact-info">+92 311 9806566</a>
-            </div>
-            
-            <div class="contact-card">
-                <div class="contact-icon">
-                    <i class="fab fa-linkedin"></i>
-                </div>
-                <h3 class="contact-title">LinkedIn</h3>
-                <a href="https://www.linkedin.com/in/noor-fatma45" class="contact-info" target="_blank">noor-fatma45</a>
-            </div>
-
-            <div class="contact-card">
-                <div class="contact-icon">
-                    <i class="fab fa-github"></i>
-                </div>
-                <h3 class="contact-title">GitHub</h3>
-                <a href="https://github.com/Noor20006" class="contact-info" target="_blank">Noor20006</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/noor-fatma45" class="social-link" target="_blank">
-                <i class="fab fa-linkedin"></i>
-            </a>
-            <a href="https://github.com/Noor20006" class="social-link" target="_blank">
-                <i class="fab fa-github"></i>
-            </a>
-        </div>
-        <p class="copyright">© 2026 Noor Fatima. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <section class="contact-section" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">04 &nbsp; CONTACT</div><h2>Let’s build something<span>.</span></h2><p>For software, automation and engineering opportunities.</p></div><a class="button contact-button" href="mailto:itsnoorfatma45@gmail.com">Send an email <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="wrap"><span>© 2026 Noor Fatma</span><div><a href="https://www.linkedin.com/in/noor-fatma45" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Noor20006" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#home">Back to top ↑</a></div></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="close-dialog" aria-label="Close project details">×</button><div id="dialog-content"></div></div></dialog>
 </body>
 </html>

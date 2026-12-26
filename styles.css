@@ -66,7 +66,7 @@ nav a:not(.nav-contact):hover{color:var(--mint)}
 .flow-canvas{display:flex;align-items:center;justify-content:center;gap:7px;padding:17px 13px;background-color:#192b4b;background-image:radial-gradient(#536c9a 1px,transparent 1px);background-size:14px 14px;border-block:1px solid #314666}
 .flow-node{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;border:1px solid #9aaeff;border-radius:9px;padding:9px 10px;background:#3155f5;color:white;transition:transform .2s,box-shadow .2s}
 .flow-node:nth-of-type(2){background:var(--mint);border-color:#7af3df;color:var(--navy-deep)}
-.flow-node:nth-of-type(3){background:var(--coral);border-color:#ffb1a2;color:var(--navy-deep)}
+.flow-node:nth-of-type(3){background:var(--blue);border-color:#9aaeff;color:white}
 .flow-node strong{font-size:clamp(11px,1vw,15px);line-height:1.2;white-space:nowrap}
 .node-icon{font:750 14px ui-monospace,monospace}
 .flow-arrow{font-weight:800;color:#b5c8ff;font-size:20px}
@@ -300,7 +300,8 @@ dialog{max-height:calc(100dvh - 28px);overscroll-behavior:contain}
 .hero-copy{padding-top:0}
 .hero h1{margin-top:10px}
 .hero-actions{margin-top:22px}
-.cv-button{font-weight:800;border-color:var(--mint)}
+.cv-button{font-weight:750;border:1px solid #6a80ae;color:white;background:#1b2b4a}
+.cv-button:hover{background:#25395d}
 @media(max-width:900px){
   .hero{padding-top:25px}
 }
